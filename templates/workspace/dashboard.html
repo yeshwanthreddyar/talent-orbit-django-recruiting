@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Overview · Talent Orbit{% endblock %}
+{% block content %}
+<section class="hero layout-split"><div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> Recruiting operations / Overview</p>
+<h1>Hiring in<br><em>clear view.</em></h1><p>Your open roles, active candidates, and next interview steps in one private workspace.</p>
+<div class="actions"><a class="btn primary" href="{% url 'job_create' %}">+ Create a role</a><a class="btn ghost" href="{% url 'studio' %}">Open draft studio</a></div>
+</div>{% include 'workspace/art.html' %}</section>
+<section class="metrics" aria-label="Recruitment totals">
+<div class="metric"><span>01 / Open roles</span><strong>{{ open_roles }}</strong><a href="{% url 'jobs' %}">View roles →</a></div>
+<div class="metric"><span>02 / Applicants</span><strong>{{ applicant_count }}</strong><a href="{% url 'applicants' %}">View applicants →</a></div>
+<div class="metric"><span>03 / In interview</span><strong>{{ interview_count }}</strong><a href="{% url 'applicants' %}?stage=interview">View interviews →</a></div>
+</section>
+<section class="panel pipeline"><div class="section-top"><div><p class="eyebrow">Your process</p><h2>Pipeline overview</h2></div><p class="muted small">Stages move only when you update them.</p></div>
+<div class="stage-grid">{% for code,label,count in columns %}<a class="stage {{ code }}" href="{% url 'applicants' %}?stage={{ code }}"><span>{{ label }}</span><strong>{{ count }}</strong></a>{% endfor %}</div>
+</section>
+<div class="two-col">
+<section class="panel"><div class="section-top"><div><p class="eyebrow">Openings</p><h2>Recent roles</h2></div><a href="{% url 'jobs' %}">See all →</a></div>
+{% for job in recent_jobs %}<a href="{% url 'job_detail' job.pk %}" class="line-item"><span><strong>{{ job.title }}</strong><small>{{ job.team }}{% if job.location %} · {{ job.location }}{% endif %}</small></span><span class="badge {% if job.open %}green{% endif %}">{% if job.open %}Open{% else %}Closed{% endif %}</span></a>{% empty %}<p class="empty">No roles yet. <a href="{% url 'job_create' %}">Create a role</a> to start your pipeline.</p>{% endfor %}</section>
+<section class="panel"><div class="section-top"><div><p class="eyebrow">People</p><h2>Recent applicants</h2></div><a href="{% url 'applicants' %}">See all →</a></div>
+{% include "workspace/applicant_rows.html" with records=recent_applicants %}
+</section></div>
+{% endblock %}

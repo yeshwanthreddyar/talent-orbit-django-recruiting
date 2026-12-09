@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Applicants · Talent Orbit{% endblock %}
+{% block content %}
+<div class="page-head section-top"><div><p class="eyebrow">02 / Applicants</p><h1>People in review</h1><p class="muted">Track recruiting conversations and move applicants through stages yourself.</p></div><a class="btn ghost" href="{% url 'jobs' %}">Pick a role to add someone</a></div>
+<form class="panel toolbar" method="get"><label for="people-search">Search applicants</label><input id="people-search" type="search" name="q" value="{{ query }}" placeholder="Name or role"><label for="stage-filter">Stage</label><select id="stage-filter" name="stage"><option value="">All stages</option>{% for code, label in stages %}<option value="{{ code }}"{% if code == stage %} selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="btn ghost">Filter</button>{% if query or stage %}<a href="{% url 'applicants' %}">Clear</a>{% endif %}</form>
+<div class="panel">{% include "workspace/applicant_rows.html" %}</div>
+{% endblock %}

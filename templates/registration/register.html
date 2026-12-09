@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Create account · Talent Orbit{% endblock %}
+{% block content %}
+<section class="auth layout-split">
+<div class="auth-cover"><p class="eyebrow">A workspace of your own</p><h1>Start with a<br><em>clean pipeline.</em></h1>
+<p>Your roles, notes and applicant records are only visible to you, separate from other accounts.</p>{% include 'workspace/art.html' %}</div>
+<div class="panel auth-panel"><p class="eyebrow">Account / registration</p><h2>Create your workspace</h2><p class="muted">Choose a username and a password to get started.</p>
+<form method="post" class="form">{% csrf_token %}{{ form.as_div }}<button class="btn primary" type="submit">Create account</button></form>
+<p class="auth-extra">Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+</div></section>
+{% endblock %}

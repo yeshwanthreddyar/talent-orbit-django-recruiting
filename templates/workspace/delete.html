@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Delete record · Talent Orbit{% endblock %}
+{% block content %}
+<div class="page-head"><p class="eyebrow">Records / delete</p><h1>Delete record?</h1></div>
+<div class="panel narrow"><h2>{{ name }}</h2><p>{{ note }}</p><form class="actions" method="post">{% csrf_token %}<button class="btn danger" type="submit">Confirm deletion</button><a class="btn ghost" href="{% url cancel %}">Keep record</a></form></div>
+{% endblock %}

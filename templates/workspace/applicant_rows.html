@@ -1,0 +1,3 @@
+{% for item in records %}
+<a href="{% url 'applicant_detail' item.pk %}" class="line-item"><span class="person"><span class="initial" aria-hidden="true">{{ item.name|slice:":1"|upper }}</span><span><strong>{{ item.name }}</strong><small>{{ item.job.title }}</small></span></span><span class="badge {{ item.stage }}">{{ item.get_stage_display }}</span></a>
+{% empty %}<p class="empty">No applicants to show. Go to a <a href="{% url 'jobs' %}">role</a> to add one or adjust your filters.</p>{% endfor %}

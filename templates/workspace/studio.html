@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Draft Studio · Talent Orbit{% endblock %}
+{% block content %}
+<div class="page-head"><p class="eyebrow">03 / Draft studio</p><h1>Draft, then review.</h1><p class="muted">Create job descriptions and interview questions from role details. Applicant records are never sent to Ollama.</p></div>
+<div class="two-col">
+<section class="panel"><h2>Start a draft</h2>{% if jobs %}<form class="form" method="post">{% csrf_token %}
+<div><label for="job">Role</label><select id="job" name="job" required><option value="">Choose a role</option>{% for job in jobs %}<option value="{{ job.pk }}"{% if selected.pk == job.pk %} selected{% endif %}>{{ job.title }}</option>{% endfor %}</select></div>
+<div><label for="variant">Draft type</label><select id="variant" name="variant"><option value="description"{% if variant == 'description' %} selected{% endif %}>Job description</option><option value="questions"{% if variant == 'questions' %} selected{% endif %}>Interview questions</option></select></div>
+<button class="btn primary">Generate draft</button></form>
+{% else %}<p class="empty"><a href="{% url 'job_create' %}">Create a role</a> so the studio has details to work from.</p>{% endif %}</section>
+<section class="panel output"><div class="section-top"><h2>Your draft</h2>{% if mode %}<span class="badge green">{{ mode }}</span>{% endif %}</div>
+{% if draft %}<p class="muted small">Check for unsupported or inappropriate content before using. Nothing is sent or published here.</p><pre id="draft-result">{{ draft }}</pre><button class="btn ghost" type="button" data-copy="draft-result">Copy draft</button><span id="copy-status" role="status"></span>{% else %}<p class="empty">Your draft will appear here for review. You choose what to use or edit.</p>{% endif %}</section>
+</div>{% endblock %}

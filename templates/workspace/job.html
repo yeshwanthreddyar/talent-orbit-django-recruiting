@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ job.title }} · Talent Orbit{% endblock %}
+{% block content %}
+<div class="page-head section-top"><div><a class="eyebrow crumb" href="{% url 'jobs' %}">← All roles</a><h1>{{ job.title }}</h1><p class="muted">{{ job.team }}{% if job.location %} · {{ job.location }}{% endif %}</p></div><div class="actions"><a class="btn ghost" href="{% url 'job_edit' job.pk %}">Edit role</a><a class="btn primary" href="{% url 'applicant_create' job.pk %}">+ Add applicant</a></div></div>
+<div class="two-col">
+<section class="panel"><div class="section-top"><h2>Role details</h2><span class="badge {% if job.open %}green{% endif %}">{% if job.open %}Open{% else %}Closed{% endif %}</span></div><div class="prose">{{ job.description|linebreaks }}</div>
+<h3>Skills</h3><p>{{ job.required_skills|default:"No skills listed yet." }}</p><div class="actions"><a class="btn ghost" href="{% url 'studio' %}?job={{ job.pk }}">Draft for this role</a><a class="danger-link" href="{% url 'job_delete' job.pk %}">Delete role</a></div></section>
+<section class="panel"><h2>Applicants</h2>{% include "workspace/applicant_rows.html" with records=applicants %}</section>
+</div>
+{% endblock %}

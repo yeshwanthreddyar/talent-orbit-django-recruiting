@@ -1,0 +1,30 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Talent Orbit{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'orbit.css' %}">
+<script defer src="{% static 'orbit.js' %}"></script>
+</head>
+<body class="{% if user.is_authenticated %}signed-in{% else %}signed-out{% endif %}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a href="{% url 'dashboard' %}" class="brand"><span class="brand-mark" aria-hidden="true">◉</span><span>Talent<span class="brand-accent">Orbit</span><small>Recruitment workspace</small></span></a>
+{% if user.is_authenticated %}
+<nav aria-label="Main navigation">
+<a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>Overview</a>
+<a href="{% url 'jobs' %}" {% if request.resolver_match.url_name == 'jobs' %}aria-current="page"{% endif %}>Roles</a>
+<a href="{% url 'applicants' %}" {% if request.resolver_match.url_name == 'applicants' %}aria-current="page"{% endif %}>Applicants</a>
+<a href="{% url 'studio' %}" {% if request.resolver_match.url_name == 'studio' %}aria-current="page"{% endif %}>Draft studio</a>
+</nav>
+<form method="post" action="{% url 'logout' %}" class="signout">{% csrf_token %}<button class="btn ghost" type="submit">Sign out</button></form>
+{% else %}
+<nav aria-label="Account navigation"><a href="{% url 'login' %}">Sign in</a><a href="{% url 'register' %}">Create account</a></nav>
+{% endif %}
+</header>
+<main id="main" class="frame">
+{% if messages %}<div class="notices" role="status">{% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer class="footer"><span>Talent Orbit / recruiter workspace</span><span>Private records. Human decisions.</span></footer>
+</body></html>

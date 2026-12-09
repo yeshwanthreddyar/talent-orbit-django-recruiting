@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Roles · Talent Orbit{% endblock %}
+{% block content %}
+<div class="page-head section-top"><div><p class="eyebrow">01 / Roles</p><h1>Openings</h1><p class="muted">Manage role descriptions and track each hiring pipeline.</p></div><a class="btn primary" href="{% url 'job_create' %}">+ Create role</a></div>
+<form class="panel toolbar" method="get"><label for="role-search">Search roles</label><input id="role-search" type="search" name="q" value="{{ query }}" placeholder="Role, team, or location"><button class="btn ghost">Search</button>{% if query %}<a href="{% url 'jobs' %}">Clear</a>{% endif %}</form>
+<div class="job-grid">{% for job in records %}
+<article class="panel job-card"><p class="eyebrow">{{ job.team }}</p><h2><a href="{% url 'job_detail' job.pk %}">{{ job.title }}</a></h2><p class="muted">{% if job.location %}{{ job.location }}{% else %}Location not set{% endif %}</p>
+<p>{{ job.description|truncatewords:20 }}</p><div class="section-top card-foot"><span class="badge {% if job.open %}green{% endif %}">{% if job.open %}Open{% else %}Closed{% endif %}</span><span>{{ job.total_applicants }} applicant{{ job.total_applicants|pluralize }}</span></div></article>
+{% empty %}<div class="panel empty">No roles match. {% if query %}<a href="{% url 'jobs' %}">Clear search</a>{% else %}<a href="{% url 'job_create' %}">Create a role</a>{% endif %}.</div>{% endfor %}</div>
+{% endblock %}

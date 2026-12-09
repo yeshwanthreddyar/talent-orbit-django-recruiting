@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ applicant.name }} · Talent Orbit{% endblock %}
+{% block content %}
+<div class="page-head section-top"><div><a class="eyebrow crumb" href="{% url 'applicants' %}">← All applicants</a><h1>{{ applicant.name }}</h1><p class="muted"><a href="{% url 'job_detail' applicant.job.pk %}">{{ applicant.job.title }}</a>{% if applicant.email %} · {{ applicant.email }}{% endif %}</p></div><div class="actions"><a class="btn ghost" href="{% url 'applicant_edit' applicant.pk %}">Edit applicant</a><a class="danger-link" href="{% url 'applicant_delete' applicant.pk %}">Delete record</a></div></div>
+<div class="two-col nested">
+<section class="panel"><h2>Resume text</h2><div class="prose transcript">{{ applicant.resume|linebreaks }}</div><h3>Recruiter notes</h3><div class="prose">{{ applicant.notes|default:"No notes yet."|linebreaks }}</div></section>
+<div class="stack"><section class="panel"><h2>Pipeline stage</h2><p class="muted">Only you can move this applicant.</p><form class="form" method="post" action="{% url 'stage_update' applicant.pk %}">{% csrf_token %}{{ stage_form.as_div }}<button class="btn primary">Update stage</button></form></section>
+<section class="panel evidence"><p class="eyebrow">Local NLP / resume evidence</p><h2>Evidence to verify</h2><p class="muted">Literal skills and selected resume excerpts. No score or recommendation; confirm context yourself.</p>
+<div class="chips">{% for skill in evidence.skills %}<span class="badge green">{{ skill }}</span>{% empty %}<p>No glossary terms found.</p>{% endfor %}</div>
+{% for quote in evidence.quotes %}<blockquote>{{ quote }}</blockquote>{% empty %}<p class="muted">No work-action excerpts selected.</p>{% endfor %}</section></div>
+</div>{% endblock %}

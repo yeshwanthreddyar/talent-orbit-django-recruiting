@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Sign in · Talent Orbit{% endblock %}
+{% block content %}
+<section class="auth layout-split">
+<div class="auth-cover"><p class="eyebrow">Private recruitment workspace</p><h1>See the whole<br><em>hiring picture.</em></h1>
+<p>Track roles, capture resume evidence, and draft better questions while keeping every decision with your team.</p>{% include 'workspace/art.html' %}</div>
+<div class="panel auth-panel"><p class="eyebrow">Account / sign in</p><h2>Welcome back</h2><p class="muted">Sign in to your recruiting workspace.</p>
+<form method="post" class="form">{% csrf_token %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}{{ form.as_div }}<button class="btn primary" type="submit">Sign in</button></form>
+<p class="auth-extra">New here? <a href="{% url 'register' %}">Create your workspace</a></p>
+</div></section>
+{% endblock %}
